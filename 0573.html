@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head><meta charset="utf-8">
+<title>7‧3 日地月相對運動</title>
+<meta name="claude:search" content="國中自然「日地月相對運動」互動簡報：月相盈虧、日食、月食、食相與朔望、潮汐，含 3D 月相模擬、日月食示意與潮汐動畫及會考題。16:9 全螢幕簡報，可用方向鍵翻頁。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#050816;--tx:#eef3ff;--mu:#9fb0d6;--ac:#ffb703;--bl:#38bdf8;--rd:#fb5b5b;--gr:#34d399;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{width:100%;height:100%;margin:0;background:#000;overflow:hidden;overscroll-behavior:none;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--tx)}body{position:fixed;inset:0;touch-action:manipulation}
+#st{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:radial-gradient(ellipse at 70% 20%,#14214d,var(--bg) 60%);overflow:hidden}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s infinite alternate}
+@keyframes tw{from{opacity:.1}to{opacity:.9}}
+.s{position:absolute;inset:0;overflow:hidden;padding:90px 130px;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s;display:flex;flex-direction:column}
+.s.on{opacity:1;visibility:visible}
+.a{opacity:0}.on .a{animation:up .9s var(--d,0s) both cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(70px) scale(.97)}to{opacity:1;transform:none}}
+.on .l{animation-name:lf}@keyframes lf{from{opacity:0;transform:translateX(-120px)}to{opacity:1;transform:none}}
+.on .r{animation-name:rt}@keyframes rt{from{opacity:0;transform:translateX(120px)}to{opacity:1;transform:none}}
+h1{font-size:150px;font-weight:900;line-height:1.1;background:linear-gradient(90deg,#fff,var(--bl),var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:78px;font-weight:900;letter-spacing:2px}
+h2 small{display:block;font-size:26px;color:var(--ac);letter-spacing:6px;font-weight:700;margin-bottom:8px}
+p,li{font-size:42px;line-height:1.65;color:#dbe6ff}
+b{color:var(--ac)}
+.row{display:flex;gap:80px;flex:1;align-items:center}
+.col{flex:1}
+.card{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15);border-radius:32px;padding:40px 44px;backdrop-filter:blur(6px)}
+.grid{display:grid;gap:36px;flex:1;align-content:center}
+.big{font-size:120px;font-weight:900;line-height:1}
+.tag{display:inline-block;padding:6px 26px;border-radius:40px;font-size:30px;font-weight:700;background:var(--ac);color:#111}
+.sec{justify-content:center;align-items:center;text-align:center}
+.sec .n{font-size:360px;font-weight:900;color:transparent;-webkit-text-stroke:3px var(--bl);line-height:1;opacity:.5}
+.bar{height:56px;border-radius:30px;overflow:hidden;display:flex;font-size:30px;font-weight:700;line-height:56px;text-align:center;color:#111}
+.bar i{display:block;font-style:normal;width:0}
+.on .bar i{animation:w 1.6s .8s forwards cubic-bezier(.2,.8,.2,1)}@keyframes w{to{width:var(--w)}}
+table{border-collapse:collapse;width:100%;font-size:40px}
+th,td{padding:22px 24px;text-align:center;border:2px solid rgba(255,255,255,.15)}
+th{background:rgba(56,189,248,.25)}td:first-child{background:rgba(255,183,3,.18);font-weight:700}
+.q{cursor:pointer;margin-bottom:26px}.q p{font-size:38px}
+.q .ans{max-height:0;overflow:hidden;opacity:0;transition:all .6s;color:var(--gr);font-size:34px;line-height:1.5}
+.q.open .ans{max-height:300px;opacity:1;margin-top:12px}
+.hint{font-size:26px;color:var(--mu)}
+svg text{font-family:inherit}
+#nav{position:absolute;right:50px;bottom:36px;z-index:9;display:flex;gap:16px;align-items:center;font-size:26px;color:var(--mu)}
+#nav button{width:70px;height:70px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:32px;cursor:pointer}
+#nav button:hover{background:var(--ac);color:#111}
+#pb{position:absolute;left:0;bottom:0;height:8px;background:linear-gradient(90deg,var(--bl),var(--ac));transition:width .5s;z-index:9}
+.lbt{font-family:inherit;font-weight:700;font-size:30px;color:#fff;background:rgba(255,255,255,.08);border:3px solid var(--c,#fff);border-radius:40px;padding:8px 30px;cursor:pointer;transition:.3s}.lbt:hover{transform:scale(1.06)}.lbt.sel{background:var(--c,#fff);color:#111}.eq{padding:20px 40px;margin-bottom:18px}.eq>p{font-size:34px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.eq.open>p{white-space:normal}
+.eo{display:none;grid-template-columns:1fr 1fr;gap:14px 28px;margin-top:14px;cursor:default}.eq.open .eo{display:grid}
+.eo>div{border:2px solid rgba(255,255,255,.2);border-radius:20px;padding:10px 22px;font-size:31px;line-height:1.35;animation:up .5s var(--d,0s) both}
+.eo .an{display:none;font-size:25px;color:var(--mu);margin-top:4px;line-height:1.4}.eq.done .an{display:block}
+.eq.done .ok{border-color:var(--gr);background:rgba(52,211,153,.18)}.eq.done .ok .an{color:var(--gr)}
+.eq.fg.done .eo{grid-template-columns:1fr 1fr 1.3fr}.eq.fg .fig{display:none}.eq.fg.done .fig{display:block;grid-column:3;grid-row:1/3;padding:8px 12px}.fig{cursor:zoom-in}.fig svg{width:100%;height:auto;display:block}#zm{position:absolute;inset:0;z-index:30;background:rgba(3,6,20,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:zin .35s both;cursor:zoom-out}#zm svg{width:1500px;height:auto}#zm .cap{font-size:46px;color:var(--gr);margin-top:24px;font-weight:700}#zm i{position:absolute;right:50px;top:36px;font-size:34px;color:var(--mu);font-style:normal}@keyframes zin{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}.fig .cap{font-size:23px;color:var(--gr);text-align:center;line-height:1.3;margin-top:2px}
+.eab{display:none;margin-top:14px;font-family:inherit;font-weight:700;font-size:30px;padding:8px 40px;border:0;border-radius:40px;background:var(--ac);color:#111;cursor:pointer}.eq.open .eab{display:inline-block}.eq.done .eab{display:none}.eab:hover{transform:scale(1.08)}
+.dc{fill:none;stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}.on .dc{animation:dr 4.5s .6s forwards linear}@keyframes dr{to{stroke-dashoffset:0}}.dd{opacity:0;offset-distance:0%}.on .dd{animation:mv 4.5s .6s forwards linear}@keyframes mv{from{opacity:1;offset-distance:0%}to{opacity:1;offset-distance:100%}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes fl{to{stroke-dashoffset:-60}}@keyframes pulse{50%{transform:scale(1.08)}}
+</style></head><body>
+<div id="st">
+<section class="s sec on" id="s1">
+<p class="a tag" style="--d:.2s">國中自然 ‧ 第三冊</p>
+<h1 class="a" style="--d:.4s;margin-top:30px;font-size:128px">7‧3 日地月相對運動</h1>
+<p class="a" style="--d:.8s;margin-top:30px;font-size:44px">月相盈虧　‧　日食　‧　月食　‧　食相與朔望　‧　潮汐</p>
+<a class="lbt a" href="https://github.com/ccourage/the-earth.github.io/blob/main/0573.html" target="_blank" rel="noopener" style="--d:1.2s;--c:#ffb703;margin-top:56px;font-size:36px;padding:14px 48px;text-decoration:none;display:inline-block">⛶ 全螢幕</a>
+<canvas id="cv1" class="a" width="420" height="300" style="--d:1s;position:absolute;right:90px;top:60px"></canvas>
+</section>
+
+<section class="s"><h2 class="a"><small>CONTENTS</small>今天要探索的五件事</h2><div class="grid" style="grid-template-columns:repeat(5,1fr)"><div class="card a" style="--d:0.2s"><div class="big" style="color:var(--bl)">01</div><p><b>月相盈虧</b><br>月球公轉與月相</p></div><div class="card a" style="--d:0.3s"><div class="big" style="color:var(--rd)">02</div><p><b>日食</b><br>月影落在地球</p></div><div class="card a" style="--d:0.5s"><div class="big" style="color:var(--ac)">03</div><p><b>月食</b><br>地影遮住月球</p></div><div class="card a" style="--d:0.6s"><div class="big" style="color:var(--gr)">04</div><p><b>食相與朔望</b><br>為何不是每月都食</p></div><div class="card a" style="--d:0.8s"><div class="big" style="color:#a78bfa">05</div><p><b>潮汐</b><br>海水的週期漲落</p></div></div></section>
+
+<section class="s">
+<style>.orb{position:relative;width:520px;height:520px;flex:none}.orb .e{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#7dd3fc,#1d4ed8 60%,#0b1b4d)}.orb .r{position:absolute;inset:0;border:3px dashed rgba(255,255,255,.35);border-radius:50%;animation:spin 14s linear infinite reverse}.orb .m{position:absolute;left:50%;top:-30px;width:60px;height:60px;margin-left:-30px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#cbd5e1 70%)}</style>
+<h2 class="a"><small>01 ‧ 課本 P.212</small>月相盈虧：月亮為什麼會變形？</h2>
+<div class="row">
+<div class="col">
+<div class="card a l" style="--d:.3s;margin-bottom:26px"><p>🌙 月球<b>不會自行發光</b>，夜晚所見的月光其實是月球表面<b>反射的太陽光</b>。</p></div>
+<div class="card a l" style="--d:.6s;margin-bottom:26px"><p>🔄 從北極上方俯視，月球以<b>逆時鐘</b>方向繞地球公轉，約 <b>30 天</b>一圈。</p></div>
+<div class="card a l" style="--d:.9s"><p>👀 日、地、月相對位置改變，地表觀測者看到的月球樣貌跟著改變，稱為<b>月相</b>。</p></div>
+</div>
+<div class="a r" style="--d:.5s;text-align:center"><div class="orb"><div class="e"></div><div class="r"><div class="m"></div></div></div><p style="font-size:30px;color:var(--mu)">缺口處仍是月球的一部分，只是沒有受到日照</p></div>
+</div></section>
+
+<section class="s" id="s4" style="padding:40px 100px">
+<h2 class="a"><small>01 ‧ 課本 P.212-215</small>月球公轉與月相變化（可拖曳旋轉）</h2>
+<div id="b4" class="a" style="--d:.2s;display:flex;gap:20px;margin:6px 0 8px;align-items:center"></div>
+<div class="row" style="gap:36px;flex:none;align-items:stretch">
+<canvas id="c4" class="a l" width="1100" height="700" style="--d:.3s;border-radius:32px;touch-action:none;cursor:grab;background:rgba(255,255,255,.04);flex:none"></canvas>
+<div class="card a r" style="--d:.45s;flex:1;text-align:center;padding:22px 16px"><div style="font-size:28px;color:var(--mu)">地球上面向南方仰頭所看到的月相</div><canvas id="p4" width="360" height="330" style="margin-top:6px"></canvas><div id="i4" style="font-size:32px;line-height:1.5"></div></div>
+</div></section>
+
+<section class="s"><h2 class="a"><small>PHASES ‧ 課本 P.215</small>月相變化整理</h2><div class="grid" style="grid-template-columns:repeat(4,1fr);align-content:center"><div class="card a" style="--d:0.2s;text-align:center;border-color:#a78bfa"><canvas id="pi0" width="200" height="200"></canvas><div style="font-size:48px;font-weight:900;color:#a78bfa">新月（朔）</div><p style="font-size:34px;line-height:1.5">農曆<b>初一</b>前後<br>日、月在地球同側<br><span style="color:var(--mu)">看不到受光面，月球全暗</span></p></div><div class="card a" style="--d:0.3s;text-align:center;border-color:#34d399"><canvas id="pi1" width="200" height="200"></canvas><div style="font-size:48px;font-weight:900;color:#34d399">上弦月</div><p style="font-size:34px;line-height:1.5">農曆<b>初八</b>前後<br>日、地、月夾角 90°<br><span style="color:var(--mu)">西半邊亮的半圓形</span></p></div><div class="card a" style="--d:0.5s;text-align:center;border-color:#ffb703"><canvas id="pi2" width="200" height="200"></canvas><div style="font-size:48px;font-weight:900;color:#ffb703">滿月（望）</div><p style="font-size:34px;line-height:1.5">農曆<b>十五</b>前後<br>日、月在地球兩側<br><span style="color:var(--mu)">看到完整受光面，呈圓形</span></p></div><div class="card a" style="--d:0.6s;text-align:center;border-color:#38bdf8"><canvas id="pi3" width="200" height="200"></canvas><div style="font-size:48px;font-weight:900;color:#38bdf8">下弦月</div><p style="font-size:34px;line-height:1.5">農曆<b>二十三</b>前後<br>日、地、月夾角 90°<br><span style="color:var(--mu)">東半邊亮的半圓形</span></p></div></div><p class="a" style="--d:1s;text-align:center;font-size:36px">月相由<b>朔</b>到<b>望</b>、再由<b>望</b>到<b>朔</b>為一個週期，即農曆中的<b>一個月</b>。</p></section>
+
+<section class="s"><h2 class="a"><small>THINK ‧ 想一想</small>月相小測驗（點題目看解答）</h2><div style="margin-top:20px"><div class="q card a" style="--d:0.2s" onclick="this.classList.toggle('open')"><p>① 月球公轉一圈約 30 天，從新月（全暗）到滿月（全亮）約經過多少天？</p><div class="ans">約 15 天。</div></div><div class="q card a" style="--d:0.4s" onclick="this.classList.toggle('open')"><p>② 夜晚看到半圓形月亮，如何分辨是上弦月或下弦月？</p><div class="ans">用方位判斷：西半邊亮是上弦月；東半邊亮是下弦月。</div></div><div class="q card a" style="--d:0.6s" onclick="this.classList.toggle('open')"><p>③ 中秋節的月相為何？是農曆幾號前後？</p><div class="ans">滿月；農曆十五前後。</div></div><div class="q card a" style="--d:0.8s" onclick="this.classList.toggle('open')"><p>④ 月亮有缺口時，為什麼看不到缺口後方更遠的星星？</p><div class="ans">缺口處仍是月球的一部分，只是沒有受到日照，所以不可能透過缺口看見後方的星星。</div></div></div></section>
+
+<section class="s" id="s7" style="padding:46px 100px">
+<h2 class="a"><small>02 ‧ 課本 P.216-217</small>日食：月影落在地球上</h2>
+<div id="b7" class="a" style="--d:.2s;display:flex;gap:20px;margin:6px 0 10px"></div>
+<div class="row" style="gap:36px;flex:none;align-items:stretch">
+<div class="card a l" style="--d:.3s;padding:0;flex:none;width:1180px;height:640px;overflow:hidden"><svg id="v7" viewBox="0 0 1180 640" width="1180" height="640">
+<defs><radialGradient id="sg7"><stop offset="0" stop-color="#fff3b0"/><stop offset=".7" stop-color="#ffb703"/><stop offset="1" stop-color="#ffb703" stop-opacity=".2"/></radialGradient></defs>
+<polygon id="p7" fill="rgba(255,255,255,.14)"/><polygon id="u7" fill="rgba(0,0,10,.9)" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
+<line id="a7a" stroke="rgba(244,114,182,.8)" stroke-width="2" stroke-dasharray="8 6"/><line id="a7b" stroke="rgba(244,114,182,.8)" stroke-width="2" stroke-dasharray="8 6"/>
+<circle cx="110" cy="300" r="95" fill="url(#sg7)"/><text x="110" y="310" text-anchor="middle" font-size="30" font-weight="900" fill="#5a2d00">太陽</text>
+<circle cx="1040" cy="300" r="100" fill="#1d4ed8" stroke="#60a5fa" stroke-width="3"/><text x="1040" y="430" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">地球</text>
+<circle id="m7" cy="300" r="30" fill="#cbd5e1"/><text id="mt7" y="248" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">月球</text>
+<polyline id="zp" fill="none" stroke="#fbbf24" stroke-width="10" stroke-linecap="round"/><polyline id="zu" fill="none" stroke="#ef4444" stroke-width="10" stroke-linecap="round"/><polyline id="za" fill="none" stroke="#f472b6" stroke-width="10" stroke-linecap="round"/>
+<circle id="o7" r="9" fill="#fff" stroke="#111" stroke-width="3"/>
+<text id="l1" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">本影</text><text x="960" y="215" font-size="26" font-weight="700" fill="#cbd5e1" text-anchor="middle">半影</text>
+<g font-size="24" font-weight="700"><rect x="30" y="560" width="22" height="10" fill="#fbbf24"/><text x="60" y="572" fill="#fff">日偏食區</text><rect x="210" y="560" width="22" height="10" fill="#ef4444"/><text x="240" y="572" fill="#fff">日全食區</text><rect x="390" y="560" width="22" height="10" fill="#f472b6"/><text x="420" y="572" fill="#fff">日環食區</text><circle cx="580" cy="565" r="8" fill="#fff" stroke="#111" stroke-width="2"/><text x="598" y="572" fill="#fff">觀測者</text></g>
+</svg></div>
+<div class="card a r" style="--d:.45s;flex:1;padding:20px 24px;text-align:center"><canvas id="e7" width="260" height="260"></canvas><div id="i7" style="font-size:30px;line-height:1.5;text-align:left"></div></div>
+</div></section>
+
+<section class="s" id="s8" style="padding:46px 100px">
+<h2 class="a"><small>03 ‧ 課本 P.218</small>月食：地球遮住了照向月球的陽光</h2>
+<div id="b8" class="a" style="--d:.2s;display:flex;gap:20px;margin:6px 0 10px"></div>
+<div class="row" style="gap:36px;flex:none;align-items:stretch">
+<div class="card a l" style="--d:.3s;padding:0;flex:none;width:1180px;height:640px;overflow:hidden"><svg id="v8" viewBox="0 0 1180 640" width="1180" height="640">
+<defs><radialGradient id="sg8"><stop offset="0" stop-color="#fff3b0"/><stop offset=".7" stop-color="#ffb703"/><stop offset="1" stop-color="#ffb703" stop-opacity=".2"/></radialGradient><clipPath id="uc8"><polygon id="uc8p"/></clipPath></defs>
+<polygon id="p8" fill="rgba(255,255,255,.12)"/><polygon id="u8" fill="rgba(0,0,10,.9)" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
+<circle cx="110" cy="300" r="100" fill="url(#sg8)"/><text x="110" y="310" text-anchor="middle" font-size="30" font-weight="900" fill="#5a2d00">太陽</text>
+<circle cx="460" cy="300" r="64" fill="#1d4ed8" stroke="#60a5fa" stroke-width="3"/><text x="460" y="400" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">地球</text>
+<circle id="m8" cx="760" r="16" fill="#e5e7eb"/><circle id="m8r" cx="760" r="16" fill="#a8472c" clip-path="url(#uc8)"/><text id="mt8" x="760" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">月球</text>
+<text x="900" y="280" font-size="26" font-weight="700" fill="#cbd5e1" text-anchor="middle">本影</text><text x="900" y="130" font-size="26" font-weight="700" fill="#cbd5e1" text-anchor="middle">半影</text>
+</svg></div>
+<div class="card a r" style="--d:.45s;flex:1;padding:20px 24px;text-align:center"><canvas id="e8" width="260" height="260"></canvas><div id="i8" style="font-size:30px;line-height:1.5;text-align:left"></div></div>
+</div></section>
+
+<section class="s"><h2 class="a"><small>COMPARE ‧ 課本 P.218</small>日食與月食比較</h2><div class="a" style="--d:.4s;margin-top:30px"><table>
+<tr><th></th><th style="background:rgba(251,91,91,.3)">☀️ 日食</th><th style="background:rgba(255,183,3,.3)">🌕 月食</th></tr>
+<tr><td>食相</td><td>日全食、日偏食、日環食</td><td>月全食、月偏食</td></tr>
+<tr><td>日地月關係</td><td>月球運行到日、地之間</td><td>地球運行到日、月之間</td></tr>
+<tr><td>時間</td><td>新月（朔）</td><td>滿月（望）</td></tr>
+<tr><td>可觀測範圍</td><td>白天的局部地區</td><td>幾乎所有夜晚地區</td></tr>
+<tr><td>歷時</td><td>較短</td><td>較長</td></tr></table></div></section>
+
+<section class="s" id="s10" style="padding:40px 100px">
+<h2 class="a"><small>04 ‧ 課本 P.219</small>食相發生與朔望的關係（可拖曳旋轉）</h2>
+<div id="b10" class="a" style="--d:.2s;display:flex;gap:20px;margin:6px 0 8px;align-items:center"><button id="pl10" class="lbt" style="margin-left:auto;font-size:30px">⏸ 暫停</button></div>
+<div class="row" style="gap:36px;flex:none;align-items:stretch">
+<canvas id="c10" class="a l" width="1100" height="720" style="--d:.3s;border-radius:32px;touch-action:none;cursor:grab;background:rgba(255,255,255,.04);flex:none"></canvas>
+<div class="col a r" style="--d:.45s;display:flex;flex-direction:column;gap:14px;justify-content:center">
+<div class="card" style="padding:18px 28px"><p style="font-size:29px;line-height:1.5">日食發生在<b>朔</b>，月食發生在<b>望</b>；但每逢朔、望<b>不一定</b>都有食。</p></div>
+<div class="card" style="padding:18px 28px"><p style="font-size:29px;line-height:1.5">月球公轉軌道面與地球公轉軌道面<b>不在同一平面</b>，約有 <b>5°</b> 的傾角（畫面中誇大）。</p></div>
+<div class="card" style="padding:18px 28px"><p style="font-size:29px;line-height:1.5">月球運行到兩軌道面的<b>交點附近</b>（地球在 <b>A 或 C</b>），日、地、月才可能成一直線而發生食；地球在 B、D 時<b>不會有食</b>。</p></div>
+<div class="card" style="padding:22px 30px;border-color:var(--ac)"><p style="font-size:32px;line-height:1.5">每年全球約有 <b>2 次日食</b>、<b>2 次月食</b>。</p></div>
+</div></div></section>
+
+<section class="s" id="s11" style="padding:46px 100px">
+<h2 class="a"><small>05 ‧ 課本 P.220</small>潮汐：海水的週期性漲落</h2>
+<div class="row" style="gap:40px;flex:none;align-items:stretch;margin-top:10px">
+<div class="col a l" style="--d:.3s;display:flex;flex-direction:column;gap:14px;flex:none;width:640px">
+<div class="card" style="padding:18px 28px"><p style="font-size:30px;line-height:1.5">海水受<b>太陽和月球的引力</b>，再加上<b>地球自轉</b>，使同一海岸的水位產生週期性升降，稱為<b>潮汐</b>。</p></div>
+<div class="card" style="padding:14px 28px;border-color:#38bdf8"><p style="font-size:30px"><b style="color:#38bdf8">滿潮</b>：海面上升到最高</p></div>
+<div class="card" style="padding:14px 28px;border-color:#fb7185"><p style="font-size:30px"><b style="color:#fb7185">乾潮</b>：海面下降到最低</p></div>
+<div class="card" style="padding:14px 28px;border-color:#ffb703"><p style="font-size:30px"><b style="color:#ffb703">潮差</b>：滿潮與乾潮的水位差</p></div>
+<div class="card" style="padding:14px 28px"><p style="font-size:30px"><b style="color:#34d399">漲潮</b>：乾潮→滿潮；<b style="color:#fb923c">退潮</b>：滿潮→乾潮</p></div>
+<div class="card" style="padding:14px 28px"><p style="font-size:28px;line-height:1.45">太陽質量較大但距離遠，<b>月球才是影響潮汐的主要因素</b>。</p></div>
+</div>
+<canvas id="c11" class="a r" width="1000" height="700" style="--d:.45s;border-radius:32px;background:rgba(255,255,255,.04);flex:none"></canvas>
+</div></section>
+
+<section class="s" id="s12" style="padding:40px 100px">
+<h2 class="a"><small>05 ‧ 課本 P.221</small>潮汐的週期：一天約兩次滿潮、兩次乾潮</h2>
+<canvas id="c12" class="a" width="1720" height="700" style="--d:.3s;border-radius:32px;background:rgba(255,255,255,.04);margin-top:10px"></canvas>
+<p class="a" style="--d:.8s;text-align:center;font-size:32px;margin-top:10px">月球引力使離月<b>最近</b>與<b>最遠</b>處的海水升高（<b>滿潮</b>）；同一處海岸連續兩次滿潮約隔 <b>12 小時 25 分</b>，稱為<b>潮汐週期</b>。</p></section>
+
+<section class="s" style="padding:56px 130px"><h2 class="a"><small>IMPACT ‧ 課本 P.221</small>潮汐的影響</h2><div class="grid" style="grid-template-columns:repeat(3,1fr);gap:26px;margin-top:20px"><div class="card a" style="--d:0.2s"><div style="font-size:56px;line-height:1.2">🏖️</div><div style="font-size:40px;font-weight:900;color:var(--ac)">清理泥沙</div><p style="font-size:30px;line-height:1.45">潮汐漲落可清理河口附近淤積的泥沙或汙物。</p></div><div class="card a" style="--d:0.3s"><div style="font-size:56px;line-height:1.2">🎣</div><div style="font-size:40px;font-weight:900;color:var(--ac)">沿海捕魚</div><p style="font-size:30px;line-height:1.45">漁民利用水位變化捕魚，例如澎湖七美的雙心石滬：退潮時魚被困在石滬裡。</p></div><div class="card a" style="--d:0.4s"><div style="font-size:56px;line-height:1.2">🚢</div><div style="font-size:40px;font-weight:900;color:var(--ac)">輪船進出</div><p style="font-size:30px;line-height:1.45">大型輪船配合滿潮時間進出淺水域，以免擱淺。</p></div><div class="card a" style="--d:0.6s"><div style="font-size:56px;line-height:1.2">⚓</div><div style="font-size:40px;font-weight:900;color:var(--ac)">興建港口</div><p style="font-size:30px;line-height:1.45">選擇潮差較小的地區，方便裝卸貨物。</p></div><div class="card a" style="--d:0.7s"><div style="font-size:56px;line-height:1.2">⚡</div><div style="font-size:40px;font-weight:900;color:var(--ac)">潮汐發電</div><p style="font-size:30px;line-height:1.45">潮差較大的海域可發展，是取之不盡、用之不竭的再生能源。</p></div><div class="card a" style="--d:0.8s"><div style="font-size:56px;line-height:1.2">🗺️</div><div style="font-size:40px;font-weight:900;color:var(--ac)">各地不同</div><p style="font-size:30px;line-height:1.45">臺灣各地滿潮、乾潮的時間與週期不同，主要受海岸與海底地形影響。</p></div></div></section>
+
+<section class="s" id="s14" style="padding:40px 100px">
+<h2 class="a"><small>PRACTICE ‧ 課本 P.222</small>潮汐變化：某港口一日的潮高紀錄</h2>
+<div id="b14" class="a" style="--d:.2s;display:flex;gap:20px;margin:6px 0 8px"></div>
+<div class="row" style="gap:36px;flex:none;align-items:stretch">
+<canvas id="c14" class="a l" width="1100" height="700" style="--d:.3s;border-radius:32px;background:rgba(255,255,255,.04);flex:none"></canvas>
+<div class="card a r" id="i14" style="--d:.45s;flex:1;padding:28px 34px;font-size:32px;line-height:1.6"></div>
+</div></section>
+
+<section class="s" style="padding:56px 130px">
+<style>.eq>p{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.eq.open>p{display:block}</style>
+<h2 class="a" style="font-size:66px"><small>EXAM ‧ 會考精選 (1)</small>點題目看選項，再按 Ans 看解析</h2>
+<div style="margin-top:20px">
+<div class="q eq card a" style="--d:0.2s"><p onclick="var c=this.parentNode;[].forEach.call(c.parentNode.querySelectorAll('.eq'),function(x){if(x!==c)x.classList.remove('open')});c.classList.toggle('open')"><b>【115會考】阿笙和朋友某日傍晚 5 點到海邊，發現海水水位在當天最高的位置，便相約隔日再來。已知此地每天有兩次乾潮與兩次滿潮，若隔日想在海水退潮期間的一半到達，選哪個時段最合適？</b></p><div class="eo"><div class="" style="--d:0.00s"><b>(A)</b> 上午 5 點～6 點<div class="an">✘ 隔日上午約 5:30 接近滿潮，剛要開始退潮，還不到退潮期間的一半。</div></div><div class="ok" style="--d:0.12s"><b>(B)</b> 上午 8 點～9 點<div class="an">✔ 潮汐週期約 12 小時 25 分，隔日約 5:30 近滿潮，退潮約 5:30～11:00，一半約 8 點。</div></div><div class="" style="--d:0.24s"><b>(C)</b> 上午 11 點～12 點<div class="an">✘ 約 11 點接近乾潮，已是退潮期間的尾聲。</div></div><div class="" style="--d:0.36s"><b>(D)</b> 下午 2 點～3 點<div class="an">✘ 此時已進入漲潮期間，不是退潮。</div></div></div><button class="eab" onclick="this.parentNode.classList.add('done')">Ans</button></div>
+<div class="q eq card a" style="--d:0.4s"><p onclick="var c=this.parentNode;[].forEach.call(c.parentNode.querySelectorAll('.eq'),function(x){if(x!==c)x.classList.remove('open')});c.classList.toggle('open')"><b>【114會考】有人說：「端午節太陽直射北半球，臺灣在北半球，所以只有端午節正午太陽的引力與地球引力恰相反，生雞蛋才立得起來。」下列哪個實驗最適合反駁？</b></p><div class="eo"><div class="" style="--d:0.00s"><b>(A)</b> 把生雞蛋煮熟剝殼，改在聖誕節正午於臺灣立蛋成功<div class="an">✘ 同時改了蛋的狀態與日期，變因太多，無法作為對照。</div></div><div class="ok" style="--d:0.12s"><b>(B)</b> 用同一種生雞蛋，改在聖誕節正午於臺灣立蛋成功<div class="an">✔ 太陽直射南半球時也能立蛋，且其他條件相同，即可反駁。</div></div><div class="" style="--d:0.24s"><b>(C)</b> 把生雞蛋換成生鴨蛋，仍在端午節正午立蛋成功<div class="an">✘ 仍在端午節，不能反駁該說法。</div></div><div class="" style="--d:0.36s"><b>(D)</b> 另拿不同種生雞蛋，仍在端午節正午立蛋成功<div class="an">✘ 仍在端午節，不能反駁該說法。</div></div></div><button class="eab" onclick="this.parentNode.classList.add('done')">Ans</button></div>
+</div></section>
+
+<section class="s" style="padding:56px 130px">
+<style>.eq>p{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.eq.open>p{display:block}</style>
+<h2 class="a" style="font-size:66px"><small>EXAM ‧ 會考精選 (2)</small>點題目看選項，再按 Ans 看解析</h2>
+<div style="margin-top:20px">
+<div class="q eq card a" style="--d:0.2s"><p onclick="var c=this.parentNode;[].forEach.call(c.parentNode.querySelectorAll('.eq'),function(x){if(x!==c)x.classList.remove('open')});c.classList.toggle('open')"><b>【112會考】小櫻在月曆標出兩個特殊天文現象：當月 9 日晚間可見月食，23 日早上可見日食。根據此月曆，下列何者最合理？</b></p><div class="eo"><div class="" style="--d:0.00s"><b>(A)</b> 2 日應為下弦月<div class="an">✘ 9 日月食為滿月，2 日約在初八前後，應為上弦月。</div></div><div class="" style="--d:0.12s"><b>(B)</b> 16 日應為滿月<div class="an">✘ 16 日約在滿月後一週，應為下弦月。</div></div><div class="" style="--d:0.24s"><b>(C)</b> 23 日應為下弦月<div class="an">✘ 23 日可見日食，應為新月。</div></div><div class="ok" style="--d:0.36s"><b>(D)</b> 30 日應為上弦月<div class="an">✔ 23 日為新月，約 7～8 天後的 30 日為上弦月。</div></div></div><button class="eab" onclick="this.parentNode.classList.add('done')">Ans</button></div>
+<div class="q eq card a" style="--d:0.4s"><p onclick="var c=this.parentNode;[].forEach.call(c.parentNode.querySelectorAll('.eq'),function(x){if(x!==c)x.classList.remove('open')});c.classList.toggle('open')"><b>【111會考】小淳早上 8 點到新竹沙灘，發現：10 點海浪位置比 8 點低；12 點比 10 點更低；下午 2 點比 12 點更高。據此，當地的滿潮或乾潮時間應在哪個範圍？</b></p><div class="eo"><div class="" style="--d:0.00s"><b>(A)</b> 乾潮可能在早上 8～10 點<div class="an">✘ 8～12 點水位一直下降，10 點之前尚未到最低。</div></div><div class="ok" style="--d:0.12s"><b>(B)</b> 乾潮可能在中午 12 點～下午 2 點<div class="an">✔ 8～12 點持續退潮、2 點又比 12 點高，最低點應在 12～14 點間。</div></div><div class="" style="--d:0.24s"><b>(C)</b> 滿潮可能在早上 8～12 點<div class="an">✘ 這段時間水位持續下降，是退潮期間。</div></div><div class="" style="--d:0.36s"><b>(D)</b> 滿潮可能在中午 12 點～下午 2 點<div class="an">✘ 題目資訊無法推算滿潮時間。</div></div></div><button class="eab" onclick="this.parentNode.classList.add('done')">Ans</button></div>
+</div></section>
+
+<section class="s sec"><h2 class="a" style="font-size:96px">重點回顧</h2>
+<div class="a" style="--d:.4s;margin-top:44px;text-align:left"><p>🌙 月相：月球<b>逆時鐘公轉</b>，朔（新月）→ 上弦 → 望（滿月）→ 下弦</p><p>☀️ 日食：<b>朔</b>，月球在日、地之間；🌕 月食：<b>望</b>，地球在日、月之間</p><p>📐 軌道面約 <b>5°</b> 傾角，所以不是每個朔望都有食</p><p>🌊 潮汐：月球為主因，<b>12 小時 25 分</b>一個週期</p></div>
+<h1 class="a" style="--d:.9s;font-size:90px;margin-top:40px">謝謝大家！</h1></section>
+
+</div>
+<div id="nav"><span id="pg"></span><button id="pv">◀</button><button id="nx">▶</button><button id="fs">⛶</button></div>
+<div id="pb"></div>
+<script>
+(function(){
+var st=document.getElementById('st'),S=[].slice.call(document.querySelectorAll('.s')),i=0,nav=document.getElementById('nav');
+function fit(){var w=document.documentElement.clientWidth||innerWidth,h=document.documentElement.clientHeight||innerHeight,k=Math.min(w/1920,h/1080);st.style.transform='translate('+(w-1920*k)/2+'px,'+(h-1080*k)/2+'px) scale('+k+')'}
+fit();addEventListener('resize',fit);addEventListener('orientationchange',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(document.documentElement);if(window.visualViewport)visualViewport.addEventListener('resize',fit);addEventListener('wheel',function(e){e.preventDefault()},{passive:false});addEventListener('scroll',function(){scrollTo(0,0)});
+for(var n=0;n<110;n++){var d=document.createElement('div');d.className='star';d.style.cssText='left:'+Math.random()*1920+'px;top:'+Math.random()*1080+'px;animation-delay:'+Math.random()*3+'s;transform:scale('+(0.5+Math.random()*1.2)+')';st.insertBefore(d,st.firstChild)}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,k){s.classList.remove('on');if(k===i){void s.offsetWidth;s.classList.add('on')}});
+document.getElementById('pg').textContent=(i+1)+' / '+S.length;document.getElementById('pb').style.width=(i+1)/S.length*100+'%';
+S.forEach(function(s){s.querySelectorAll('.q.open,.q.done').forEach(function(q){q.classList.remove('open','done')})})}
+document.getElementById('nx').onclick=function(){go(i+1)};document.getElementById('pv').onclick=function(){go(i-1)};
+document.getElementById('fs').onclick=function(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' ')go(i+1);else if(k==='ArrowLeft'||k==='PageUp')go(i-1);else if(k==='Home')go(0);else if(k==='End')go(S.length-1);else if(k==='f'||k==='F')document.getElementById('fs').click()});
+var x0;addEventListener('touchstart',function(e){x0=e.touches[0].clientX});addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>60)go(i+(dx<0?1:-1))});
+go(0)})();
+</script>
+<script>
+var TAU=6.2832,$=function(i){return document.getElementById(i)};
+function on(id){return $(id).classList.contains('on')}
+function loop(id,fn){var l=performance.now();(function f(){var n=performance.now(),dt=Math.min(.05,(n-l)/1000);l=n;if(on(id))fn(dt,n/1000);requestAnimationFrame(f)})()}
+function ln(g,pts,col,w,dash){g.beginPath();pts.forEach(function(p,i){i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.stroke();g.setLineDash([])}
+function txt(g,t,x,y,col,sz,al){g.font='700 '+sz+'px "Noto Sans TC",sans-serif';g.fillStyle=col;g.textAlign=al||'center';g.fillText(t,x,y)}
+function disc(g,x,y,r,col){g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=col;g.fill()}
+function arrow(g,a,b,col,w){ln(g,[a,b],col,w);var an=Math.atan2(b[1]-a[1],b[0]-a[0]),c=Math.cos(an),s=Math.sin(an);g.beginPath();g.moveTo(b[0]+8*c,b[1]+8*s);g.lineTo(b[0]-10*c-9*s,b[1]-10*s+9*c);g.lineTo(b[0]-10*c+9*s,b[1]-10*s-9*c);g.closePath();g.fillStyle=col;g.fill()}
+function mkP(st,W,cy,K){return function(v){var c=Math.cos(st.yaw),s=Math.sin(st.yaw),X=v[0]*c+v[2]*s,Z=-v[0]*s+v[2]*c,cp=Math.cos(st.pit),sp=Math.sin(st.pit),Y=v[1]*cp+Z*sp,Z2=-v[1]*sp+Z*cp,k=K/(3.4+Z2);return[W/2+X*k,cy-Y*k,k/(K/3.4),Z2]}}
+function rotv(st,v){var c=Math.cos(st.yaw),s=Math.sin(st.yaw),X=v[0]*c+v[2]*s,Z=-v[0]*s+v[2]*c,cp=Math.cos(st.pit),sp=Math.sin(st.pit);return[X,v[1]*cp+Z*sp,-v[1]*sp+Z*cp]}
+function drag(cv,st,W){var d=null;cv.addEventListener('pointerdown',function(e){d=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});cv.addEventListener('pointermove',function(e){if(!d)return;var k=W/cv.getBoundingClientRect().width;st.yaw+=(e.clientX-d[0])*k*.008;st.pit=Math.max(.05,Math.min(1.5,st.pit+(e.clientY-d[1])*k*.006));d=[e.clientX,e.clientY]});cv.addEventListener('pointerup',function(){d=null;cv.style.cursor='grab'})}
+function night(g,cx,cy,r,s,al){var na=Math.hypot(s[0],s[1]),ux=na>1e-4?s[0]/na:1,uy=na>1e-4?-s[1]/na:0,vx=-uy,vy=ux,q=[],t,y,x;for(t=0;t<=30;t++){y=-1+2*t/30;x=-Math.sqrt(Math.max(0,1-y*y));q.push([cx+r*(x*ux+y*vx),cy+r*(x*uy+y*vy)])}for(t=30;t>=0;t--){y=-1+2*t/30;x=s[2]*Math.sqrt(Math.max(0,1-y*y));q.push([cx+r*(x*ux+y*vx),cy+r*(x*uy+y*vy)])}g.beginPath();q.forEach(function(p,i){i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.closePath();g.fillStyle='rgba(2,6,28,'+(al||.75)+')';g.fill()}
+function phase(g,cx,cy,r,th){g.save();disc(g,cx,cy,r,'#161f40');var c=-Math.cos(th),w=Math.sin(th)<0?1:-1,q=[],t,y;for(t=0;t<=40;t++){y=-1+2*t/40;q.push([cx+w*r*Math.sqrt(1-y*y),cy+y*r])}for(t=40;t>=0;t--){y=-1+2*t/40;q.push([cx+w*c*r*Math.sqrt(1-y*y),cy+y*r])}g.beginPath();q.forEach(function(p,i){i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.closePath();g.fillStyle='#fff6c9';g.fill();g.clip();[[-.3,-.3,.28],[.25,.1,.22],[-.1,.4,.18],[.4,-.35,.14]].forEach(function(m){disc(g,cx+m[0]*r,cy+m[1]*r,m[2]*r,'rgba(120,110,90,.35)')});g.restore();g.beginPath();g.arc(cx,cy,r,0,TAU);g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=2;g.stroke()}
+function mkBtns(id,arr,cb){var bar=$(id),bs=[];arr.forEach(function(o,i){var b=document.createElement('button');b.className='lbt'+(i?'':' sel');b.textContent=o[0];b.style.setProperty('--c',o[1]);b.style.fontSize='30px';b.onclick=function(){bs.forEach(function(x,k){x.className='lbt'+(k==i?' sel':'')});cb(i);b.blur()};bar.appendChild(b);bs.push(b)});return bs}
+function SA(id,o){var e=$(id);for(var q in o)e.setAttribute(q,o[q])}
+
+/* slide 5 icons */
+[Math.PI,4.7124,0,1.5708].forEach(function(th,i){phase($('pi'+i).getContext('2d'),100,100,86,th)});
+
+/* cover */
+(function(){var g=$('cv1').getContext('2d'),W=420,H=300,th=Math.PI;
+loop('s1',function(dt){th=(th+dt*TAU/14)%TAU;g.clearRect(0,0,W,H);var cx=250,cy=150;
+[110,150,190].forEach(function(y){arrow(g,[8,y],[70,y],'#ffb703',5)});txt(g,'太陽光',40,235,'#ffb703',24);
+var o=[];for(var j=0;j<=72;j++){var a=j/72*TAU;o.push([cx+150*Math.cos(a),cy-62*Math.sin(a)])}ln(g,o,'rgba(255,255,255,.4)',2.5,[8,10]);
+var mx=cx+150*Math.cos(th),my=cy-62*Math.sin(th);
+function earth(){var gr=g.createRadialGradient(cx-18,cy-18,4,cx,cy,50);gr.addColorStop(0,'#7dd3fc');gr.addColorStop(.6,'#1d4ed8');gr.addColorStop(1,'#0b1b4d');disc(g,cx,cy,48,gr);night(g,cx,cy,48,[-1,0,0],.7)}
+if(Math.sin(th)>0){phase(g,mx,my,20,th);earth()}else{earth();phase(g,mx,my,20,th)}})})();
+
+/* slide 4: 3D moon phases */
+(function(){var cv=$('c4'),g=cv.getContext('2d'),pg=$('p4').getContext('2d'),W=1100,H=700,st={yaw:.25,pit:.95},th=Math.PI,tg=null,pl=true,P=mkP(st,W,H/2-5,800),lt='';drag(cv,st,W);
+var NM='初一,初二,初三,初四,初五,初六,初七,初八,初九,初十,十一,十二,十三,十四,十五,十六,十七,十八,十九,二十,廿一,廿二,廿三,廿四,廿五,廿六,廿七,廿八,廿九,三十'.split(',');
+var KT=[Math.PI,4.7124,0,1.5708],bs=mkBtns('b4',[['新月・初一','#a78bfa'],['上弦月・初八','#34d399'],['滿月・十五','#ffb703'],['下弦月・二十三','#38bdf8']],function(i){tg=KT[i];pl=false;pb.textContent='▶ 繼續公轉'});
+bs.forEach(function(b){b.className='lbt'});
+var pb=document.createElement('button');pb.className='lbt';pb.style.marginLeft='auto';pb.style.fontSize='30px';pb.textContent='⏸ 暫停公轉';pb.onclick=function(){pl=!pl;tg=null;pb.textContent=pl?'⏸ 暫停公轉':'▶ 繼續公轉';if(pl)bs.forEach(function(b){b.className='lbt'});pb.blur()};$('b4').appendChild(pb);
+loop('s4',function(dt){
+if(tg!==null){var df=Math.atan2(Math.sin(tg-th),Math.cos(tg-th));th+=df*.08;if(Math.abs(df)<.004){th=tg;tg=null}}else if(pl)th+=dt*TAU/22;th=(th%TAU+TAU)%TAU;
+g.clearRect(0,0,W,H);var j,pts=[];for(j=0;j<=90;j++){var a=j/90*TAU;pts.push(P([Math.cos(a),0,Math.sin(a)]))}ln(g,pts,'rgba(255,255,255,.4)',3,[10,12]);
+[-.5,0,.5].forEach(function(z){arrow(g,P([-1.95,0,z]),P([-1.62,0,z]),'#ffb703',6)});var tp=P([-1.78,0,-.8]);txt(g,'太陽光',tp[0],tp[1],'#ffb703',28);
+var KS=[[Math.PI,'初一 新月'],[4.7124,'初八 上弦'],[0,'十五 滿月'],[1.5708,'二十三 下弦']],nr=-1,bd=9;
+KS.forEach(function(k,i){var d=Math.abs(Math.atan2(Math.sin(th-k[0]),Math.cos(th-k[0])));if(d<bd){bd=d;nr=i}});
+KS.forEach(function(k,i){var p=P([1.3*Math.cos(k[0]),0,1.3*Math.sin(k[0])]),h=i==nr&&bd<.35;txt(g,k[1],p[0],p[1],h?'#fff':'#9fb0d6',h?34:26)});
+var sc=rotv(st,[-1,0,0]),ep=P([0,0,0]),er=.21*ep[2]*235,mp=P([Math.cos(th),0,Math.sin(th)]),mr=.11*mp[2]*235;
+ln(g,[ep,mp],'rgba(255,214,102,.5)',3,[8,8]);
+function earth(){var gr=g.createRadialGradient(ep[0]-er*.3,ep[1]-er*.3,er*.1,ep[0],ep[1],er*1.1);gr.addColorStop(0,'#7dd3fc');gr.addColorStop(.6,'#1d4ed8');gr.addColorStop(1,'#0b1b4d');disc(g,ep[0],ep[1],er,gr);night(g,ep[0],ep[1],er,sc,.78);txt(g,'地球',ep[0],ep[1]+8,'#fff',24)}
+function moon(){var gr=g.createRadialGradient(mp[0]-mr*.3,mp[1]-mr*.3,mr*.1,mp[0],mp[1],mr*1.1);gr.addColorStop(0,'#fff');gr.addColorStop(1,'#b8c0d4');disc(g,mp[0],mp[1],mr,gr);night(g,mp[0],mp[1],mr,sc,.85);txt(g,'月球',mp[0],mp[1]-mr-12,'#fff',26)}
+if(mp[3]<ep[3]){earth();moon()}else{moon();earth()}
+pg.clearRect(0,0,360,330);phase(pg,180,150,120,th);txt(pg,'東',28,160,'#ffb703',30);txt(pg,'西',332,160,'#ffb703',30);
+var d=1+((th-Math.PI+TAU)%TAU)/TAU*29.5,dn=Math.round(d);if(dn>30)dn-=30;var nm,ds;
+if(d<2||d>29.3){nm='新月（朔）';ds='日、月在地球同側，看不到受光面'}else if(Math.abs(d-8.4)<1.6){nm='上弦月';ds='日、地、月夾角約 90°，西半邊亮'}else if(Math.abs(d-15.75)<1.6){nm='滿月（望）';ds='日、月在地球兩側，看到完整受光面'}else if(Math.abs(d-23.1)<1.6){nm='下弦月';ds='日、地、月夾角約 90°，東半邊亮'}else{nm=d<15?'月相漸盈':'月相漸虧';ds=d<15?'亮面逐日增加':'亮面逐日減少'}
+var h='農曆 <b style="color:var(--ac)">'+NM[dn-1]+'</b> 前後<br><b style="font-size:42px">'+nm+'</b><br><span style="font-size:26px;color:var(--mu)">'+ds+'</span>';if(h!==lt){$('i4').innerHTML=h;lt=h}})})();
+
+/* slide 7: solar eclipse */
+(function(){var Rs=95,rm=30,XS=110,XE=1040,RE=100,ST={p:{xm:800,obs:30,mv:70,dx:80},t:{xm:800,obs:0,mv:84,dx:0},a:{xm:640,obs:0,mv:58,dx:0}},cur={xm:800,obs:30,mv:70,dx:80},k='p',g=$('e7').getContext('2d'),lt='';
+var TX={p:['日偏食','觀測者在月球的<b>半影區</b>，只有部分太陽被月球遮住，稱為日偏食。'],t:['日全食','地、月距離<b>近</b>；觀測者在<b>本影區</b>，太陽完全被遮住。發光的部分是太陽最外層的大氣。'],a:['日環食','地、月距離<b>遠</b>；觀測者在粉紅色區域，會見到太陽外圍一圈的光環。']};
+mkBtns('b7',[['日偏食','#fbbf24'],['日全食','#ef4444'],['日環食','#f472b6']],function(i){k=['p','t','a'][i]});
+function arc(h){if(h<.5)return'';var p=[],y,i;for(i=0;i<=14;i++){y=-h+2*h*i/14;if(y<-RE)y=-RE;if(y>RE)y=RE;p.push((XE-Math.sqrt(RE*RE-y*y)).toFixed(1)+','+(300+y).toFixed(1))}return p.join(' ')}
+loop('s7',function(dt){var T=ST[k],q;for(q in T)cur[q]+=(T[q]-cur[q])*.1;
+var xm=cur.xm,D=xm-XS,xa=xm+rm*D/(Rs-rm),yy=1180,ph=function(x){return rm+(x-xm)*(Rs+rm)/D},uh=function(x){return Math.max(0,rm-(x-xm)*(Rs-rm)/D)},ah=function(x){return Math.max(0,(x-xa)*(Rs-rm)/D)};
+SA('p7',{points:xm+','+(300-rm)+' '+yy+','+(300-ph(yy))+' '+yy+','+(300+ph(yy))+' '+xm+','+(300+rm)});
+SA('u7',{points:xm+','+(300-rm)+' '+xa+','+300+' '+xm+','+(300+rm)});
+SA('a7a',{x1:xa,y1:300,x2:yy,y2:300-ah(yy),opacity:xa<944?1:0});SA('a7b',{x1:xa,y1:300,x2:yy,y2:300+ah(yy),opacity:xa<944?1:0});
+SA('m7',{cx:xm});SA('mt7',{x:xm});
+var xf=944,hp=Math.min(ph(xf),RE),hu=uh(xf),ha=xa<xf?Math.max(ah(xf),5):0;
+SA('zp',{points:arc(hp)});SA('zu',{points:arc(hu)});SA('za',{points:arc(ha)});
+var oy=cur.obs,ox=XE-Math.sqrt(RE*RE-oy*oy);SA('o7',{cx:ox,cy:300+oy});SA('l1',{x:xm+(xa-xm)*.5,y:345});
+g.clearRect(0,0,260,260);var cx=130,cy=130,rs=78,cor=Math.max(0,Math.min(1,(cur.mv-77)/6))*Math.max(0,1-cur.dx/40);
+var gr=g.createRadialGradient(cx,cy,rs*.9,cx,cy,rs*1.6);gr.addColorStop(0,'rgba(255,236,150,'+(.1+.85*cor)+')');gr.addColorStop(1,'rgba(255,236,150,0)');disc(g,cx,cy,rs*1.6,gr);disc(g,cx,cy,rs,'#ffd166');disc(g,cx+cur.dx,cy,cur.mv,'#060a1c');
+var h='<b style="font-size:40px;color:var(--ac)">'+TX[k][0]+'</b><br>'+TX[k][1]+'<br><span style="font-size:24px;color:var(--mu)">月影比地球小很多，所以能看到日食的地區有限。</span>';if(h!==lt){$('i7').innerHTML=h;lt=h}})})();
+
+/* slide 8: lunar eclipse */
+(function(){var D=350,Rs=100,re=64,rm=16,XE=460,xm=760,mode=0,t=0,y=60,g=$('e8').getContext('2d'),lt='';
+var um=function(x){return re-(x-XE)*(Rs-re)/D},pn=function(x){return re+(x-XE)*(Rs+re)/D},xa=XE+re*D/(Rs-re),up=XE+','+(300-re)+' '+xa+',300 '+XE+','+(300+re);
+SA('p8',{points:XE+','+(300-re)+' 1180,'+(300-pn(1180))+' 1180,'+(300+pn(1180))+' '+XE+','+(300+re)});SA('u8',{points:up});SA('uc8p',{points:up});
+mkBtns('b8',[['自動移動','#34d399'],['月偏食','#fbbf24'],['月全食','#ef4444']],function(i){mode=i});
+var TX={t:['月全食','整個月球完全進入地球的<b>本影區</b>；仍有部分陽光經<b>地球大氣折射</b>到月面，所以月面呈<b>紅棕色</b>。'],p:['月偏食','月球只有<b>一部分</b>進入地球本影區，稱為月偏食。'],n:['尚未進入本影','月球在半影區或影子之外，還看不到明顯的食。']};
+loop('s8',function(dt){t+=dt;var ty=mode==0?75*Math.sin(t*.7):mode==1?36:0;y+=(ty-y)*.12;SA('m8',{cy:300+y});SA('m8r',{cy:300+y});SA('mt8',{y:300+y-28});
+var uh=um(xm),a=Math.abs(y),s=a+rm<=uh?'t':(a-rm<uh?'p':'n');
+g.clearRect(0,0,260,260);var cx=130,cy=130,r=70;g.save();g.beginPath();g.arc(cx,cy,r,0,TAU);g.clip();disc(g,cx,cy,r,'#e8e8f0');disc(g,cx,cy-y*r/rm,r*uh/rm,'rgba(143,58,34,.95)');g.restore();g.beginPath();g.arc(cx,cy,r,0,TAU);g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=2;g.stroke();
+var h='<b style="font-size:40px;color:'+(s=='t'?'#ef4444':s=='p'?'#fbbf24':'#9fb0d6')+'">'+TX[s][0]+'</b><br>'+TX[s][1]+'<br><span style="font-size:24px;color:var(--mu)">月食發生在滿月（望），整個夜晚地區都能看見。</span>';if(h!==lt){$('i8').innerHTML=h;lt=h}})})();
+
+/* slide 10: nodes */
+(function(){var cv=$('c10'),g=cv.getContext('2d'),W=1100,H=720,st={yaw:.35,pit:.5},P=mkP(st,W,H/2+10,1000),al=0,be=0,pl=true,R=1.15,rr=.3,I=14*Math.PI/180;drag(cv,st,W);
+var tg=null,bs10=mkBtns('b10',[['月食1','#ffb703'],['月食2','#a78bfa'],['日食1','#fb5b5b'],['日食2','#fb923c']],function(i){tg=[[0,0],[Math.PI,Math.PI],[0,Math.PI],[Math.PI,0]][i];pl=false;$('pl10').textContent='▶ 繼續'});
+bs10.forEach(function(b){b.className='lbt'});$('b10').appendChild($('pl10'));
+$('pl10').onclick=function(){pl=!pl;tg=null;this.textContent=pl?'⏸ 暫停':'▶ 繼續';if(pl)bs10.forEach(function(b){b.className='lbt'});this.blur()};
+loop('s10',function(dt){if(tg){var d1=Math.atan2(Math.sin(tg[0]-al),Math.cos(tg[0]-al)),d2=Math.atan2(Math.sin(tg[1]-be),Math.cos(tg[1]-be));al+=d1*.08;be+=d2*.08;if(Math.abs(d1)<.004&&Math.abs(d2)<.004){al=tg[0];be=tg[1];tg=null}}else if(pl){al+=dt*TAU/50;be+=dt*TAU/3.2}al=(al%TAU+TAU)%TAU;be=(be%TAU+TAU)%TAU;g.clearRect(0,0,W,H);var j,pts=[];
+for(j=0;j<=90;j++){var a=j/90*TAU;pts.push(P([R*Math.cos(a),0,R*Math.sin(a)]))}ln(g,pts,'rgba(255,255,255,.45)',3,[10,10]);
+['A','B','C','D'].forEach(function(l,i){var a=i*Math.PI/2,p=P([1.4*Math.cos(a),0,1.4*Math.sin(a)]);txt(g,l,p[0],p[1]+10,i%2?'#9fb0d6':'#ffb703',i%2?34:44)});
+var E=[R*Math.cos(al),0,R*Math.sin(al)],o=[Math.cos(be),Math.sin(be)*Math.sin(I),Math.sin(be)*Math.cos(I)],M=[E[0]+rr*o[0],E[1]+rr*o[1],E[2]+rr*o[2]];
+pts=[];for(j=0;j<=60;j++){var b=j/60*TAU;pts.push(P([E[0]+rr*Math.cos(b),E[1]+rr*Math.sin(b)*Math.sin(I),E[2]+rr*Math.sin(b)*Math.cos(I)]))}ln(g,pts,'#38bdf8',3);
+ln(g,[P([E[0]-rr*1.6,0,E[2]]),P([E[0]+rr*1.6,0,E[2]])],'#ffb703',2.5,[6,6]);
+var sp=P([0,0,0]),ep=P(E),mp=P(M),u=[-Math.cos(al),0,-Math.sin(al)],cs=o[0]*u[0]+o[1]*u[1]+o[2]*u[2],sol=cs>.9962,lun=cs<-.9962;
+var gr=g.createRadialGradient(sp[0],sp[1],0,sp[0],sp[1],50*sp[2]);gr.addColorStop(0,'#fff3b0');gr.addColorStop(.6,'#ffb703');gr.addColorStop(1,'rgba(255,183,3,0)');disc(g,sp[0],sp[1],50*sp[2],gr);txt(g,'太陽',sp[0],sp[1]+54,'#ffb703',24);
+ln(g,[sp,ep],'rgba(255,214,102,.5)',2,[6,6]);if(sol||lun)ln(g,[sp,ep,mp],'#fb5b5b',4);
+ln(g,[mp,P([M[0],0,M[2]])],'rgba(255,255,255,.4)',2,[4,4]);
+disc(g,ep[0],ep[1],.07*ep[2]*294,'#2563eb');txt(g,'地球',ep[0],ep[1]-24,'#fff',24);disc(g,mp[0],mp[1],.04*mp[2]*294,'#f1f5f9');
+var msg='',col='#fb5b5b';if(sol)msg='☀️ 日食發生！朔：日、月、地成一直線（地球在 '+(Math.cos(al)>0?'A':'C')+'）';else if(lun)msg='🌕 月食發生！望：日、地、月成一直線（地球在 '+(Math.cos(al)>0?'A':'C')+'）';else if(cs>.94){msg='朔（新月）：月球在日、地連線的上方或下方 → 沒有日食';col='#9fb0d6'}else if(cs<-.94){msg='望（滿月）：月球在地影的上方或下方 → 沒有月食';col='#9fb0d6'}
+txt(g,msg,24,52,col,32,'left');txt(g,'白：地球軌道　藍：月球軌道　金虛線：兩軌道面交線　‧　拖曳旋轉、點一下放大',24,H-24,'#9fb0d6',24,'left')})})();
+
+/* slide 11: tide wave */
+(function(){var g=$('c11').getContext('2d'),W=1000,H=700,t=0,x0=70,x1=930,ym=340,am=200,X=function(u){return x0+(x1-x0)*u},Y=function(u){return ym+am*Math.cos(4*Math.PI*u)};
+function seg(a,b,col){var p=[],u;for(u=a;u<=b+.001;u+=.005)p.push([X(u),Y(u)]);ln(g,p,col,7)}
+loop('s11',function(dt){t+=dt;g.clearRect(0,0,W,H);txt(g,'水位高度',x0,60,'#9fb0d6',28,'left');txt(g,'時間 →',x1+40,ym+8,'#9fb0d6',24,'right');
+ln(g,[[x0,ym],[x1,ym]],'rgba(255,255,255,.25)',2,[8,8]);seg(0,.25,'#34d399');seg(.25,.5,'#fb923c');seg(.5,.75,'#34d399');seg(.75,1,'#fb923c');
+[.25,.75].forEach(function(u){txt(g,'滿潮',X(u),Y(u)-22,'#38bdf8',34)});[0,.5,1].forEach(function(u){txt(g,'乾潮',X(u),Y(u)+46,'#fb7185',34)});
+var xt=X(.5)+90;ln(g,[[X(.25),Y(.25)],[xt+20,Y(.25)]],'rgba(255,255,255,.35)',2,[6,6]);arrow(g,[xt,Y(.5)-6],[xt,Y(.25)+6],'#ffb703',4);arrow(g,[xt,Y(.25)+6],[xt,Y(.5)-6],'#ffb703',4);txt(g,'潮差',xt+30,ym+8,'#ffb703',32,'left');
+txt(g,'漲潮 ↗',X(.125)-90,ym-14,'#34d399',32);txt(g,'退潮 ↘',X(.375)+90,ym-14,'#fb923c',32);
+var u=(t*.08)%1,v=-Math.cos(4*Math.PI*u),rise=Math.sin(4*Math.PI*u)>0,s=v>.93?'滿潮':v<-.93?'乾潮':rise?'漲潮':'退潮',c=s=='滿潮'?'#38bdf8':s=='乾潮'?'#fb7185':rise?'#34d399':'#fb923c',px=X(u),py=Y(u);
+var gr=g.createRadialGradient(px,py,0,px,py,30);gr.addColorStop(0,'#fff');gr.addColorStop(1,'rgba(255,255,255,0)');disc(g,px,py,30,gr);disc(g,px,py,11,c);txt(g,'現在：'+s,px,py-44+(v>.5?70:0),c,32)})})();
+
+/* slide 12: tide cycle */
+(function(){var g=$('c12').getContext('2d'),W=1720,H=700,t=0,cx=400,cy=350,R=130,x0=880,x1=1660,ym=350,am=170,hg=function(tt){return Math.cos(2*TAU*tt*(1-1/27.32))};
+loop('s12',function(dt){t+=dt/10;var om=t*TAU,mu=t*TAU/27.32,j,k;g.clearRect(0,0,W,H);
+var o=[];for(j=0;j<=72;j++)o.push([cx+280*Math.cos(j/72*TAU),cy-280*Math.sin(j/72*TAU)]);ln(g,o,'rgba(255,255,255,.25)',2,[8,10]);
+g.save();g.translate(cx,cy);g.rotate(-mu);g.beginPath();g.ellipse(0,0,R*1.32,R*1.0,0,0,TAU);g.fillStyle='rgba(56,189,248,.55)';g.fill();g.strokeStyle='#38bdf8';g.lineWidth=3;g.stroke();g.restore();
+var eg=g.createRadialGradient(cx-30,cy-30,10,cx,cy,R);eg.addColorStop(0,'#3f8f6a');eg.addColorStop(1,'#1d4a3a');disc(g,cx,cy,R,eg);
+for(k=0;k<12;k++){var a=om+k*TAU/12;ln(g,[[cx+R*.8*Math.cos(a),cy-R*.8*Math.sin(a)],[cx+R*Math.cos(a),cy-R*Math.sin(a)]],'rgba(255,255,255,.3)',3)}
+txt(g,'地球',cx,cy+8,'#fff',28);var ox=cx+R*Math.cos(om),oy=cy-R*Math.sin(om);disc(g,ox,oy,13,'#fb5b5b');g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(ox,oy,13,0,TAU);g.stroke();txt(g,'觀測者',cx+(R+34)*Math.cos(om),cy-(R+34)*Math.sin(om)+8,'#fff',22);
+var mx=cx+280*Math.cos(mu),my=cy-280*Math.sin(mu),mg=g.createRadialGradient(mx-8,my-8,3,mx,my,30);mg.addColorStop(0,'#fff');mg.addColorStop(1,'#b8c0d4');disc(g,mx,my,30,mg);txt(g,'月',mx,my-42,'#fff',26);
+for(k=0;k<4;k++){var aa=mu+k*Math.PI/2;txt(g,k%2?'乾潮':'滿潮',cx+(R*1.62+(k%2?-20:20))*Math.cos(aa),cy-(R*1.62+(k%2?-20:20))*Math.sin(aa)+8,k%2?'#fb7185':'#38bdf8',26)}
+txt(g,'經過 '+Math.floor(t*24)+' 時 '+Math.floor((t*24%1)*60)+' 分',24,44,'#ffb703',32,'left');
+txt(g,'觀測者所在海岸的水位',x0,60,'#9fb0d6',28,'left');var T0=t-2,X=function(tt){return x0+(tt-T0)/2*(x1-x0)},Y=function(v){return ym-v*am};
+ln(g,[[x0,ym],[x1,ym]],'rgba(255,255,255,.25)',2,[8,8]);
+for(k=Math.ceil(T0*2);k<=Math.floor(t*2);k++){if(k<0)continue;ln(g,[[X(k/2),ym-am-20],[X(k/2),ym+am+20]],'rgba(255,255,255,.12)',2);txt(g,(k*12)+' 時',X(k/2),ym+am+54,'#9fb0d6',22)}
+var p=[];for(var tt=Math.max(0,T0);tt<=t;tt+=.01)p.push([X(tt),Y(hg(tt))]);ln(g,p,'#38bdf8',6);
+var pk=1/(2*(1-1/27.32));for(k=Math.ceil(Math.max(0,T0)/pk);k<=t/pk;k++){txt(g,'滿潮',X(k*pk),Y(1)-20,'#38bdf8',24)}for(k=Math.ceil(Math.max(0,T0)/pk-.5);k+.5<=t/pk;k++){if((k+.5)*pk<Math.max(0,T0))continue;txt(g,'乾潮',X((k+.5)*pk),Y(-1)+40,'#fb7185',24)}
+var cu=hg(t);disc(g,x1,Y(cu),11,'#ffb703');txt(g,'兩次滿潮約隔 12 小時 25 分',x1,H-22,'#ffb703',28,'right')})})();
+
+/* slide 14: tide practice */
+(function(){var cv=$('c14'),g=cv.getContext('2d'),W=1100,H=700,pr=0,sel=-1,x0=90,x1=1060,ym=320,sc=2.7,X=function(h){return x0+(x1-x0)*h/24},Y=function(v){return ym-v*sc},lt='';
+var D=[[2,-75],[4,-15],[6,35],[8,30],[10,-20],[12,-40],[14,-12],[16,50],[18,80],[20,50],[22,-30],[24,-90]];
+var IT=['依表中數據繪出潮高曲線（左圖）：<br>波峰依序為 <b>a、c</b>，波谷依序為 <b>b、d</b>。<br><span style="color:var(--mu);font-size:28px">請點選上方按鈕，看看第 3、4 題的答案。</span>','<b style="color:#fb923c;font-size:40px">上午 10 時：退潮</b><br>水位由滿潮後持續下降，尚未到乾潮，屬於退潮。','<b style="color:#34d399;font-size:40px">下午 4 時：漲潮</b><br>水位由乾潮後持續上升，尚未到滿潮，屬於漲潮。','<b style="color:var(--ac);font-size:40px">建議：上午 10～12 時</b><br>欲觀察潮間帶生物，最好利用<b>乾潮</b>，尤其是乾潮前到達，可觀察的時間較長。表中上午 10～12 時與 22～24 時都是退潮時段，但夜間不利觀察，因此上午 10～12 時較佳。'];
+mkBtns('b14',[['上午 10 時','#fb923c'],['下午 4 時','#34d399'],['最佳觀察時段','#ffb703']],function(i){sel=i}).forEach(function(b){b.className='lbt'});
+(function f(){if(!on('s14'))pr=0;requestAnimationFrame(f)})();
+loop('s14',function(dt){pr=Math.min(1,pr+dt/2.4);g.clearRect(0,0,W,H);var v,i;
+for(v=-100;v<=100;v+=50){ln(g,[[x0,Y(v)],[x1,Y(v)]],v?'rgba(255,255,255,.12)':'rgba(255,255,255,.4)',v?2:3);txt(g,v,x0-12,Y(v)+8,'#9fb0d6',24,'right')}
+for(i=0;i<=24;i+=2)txt(g,i,X(i),Y(-100)+40,'#9fb0d6',24);txt(g,'時間 (h)',x1,Y(-100)+76,'#9fb0d6',24,'right');txt(g,'潮高 (cm)',x0,40,'#9fb0d6',24,'left');
+if(sel==2){g.fillStyle='rgba(52,211,153,.25)';g.fillRect(X(10),Y(100),X(12)-X(10),Y(-100)-Y(100));g.fillStyle='rgba(255,255,255,.07)';g.fillRect(X(22),Y(100),X(24)-X(22),Y(-100)-Y(100));txt(g,'建議觀察',(X(10)+X(12))/2,Y(100)+30,'#34d399',26);txt(g,'夜間',(X(22)+X(24))/2,Y(100)+30,'#9fb0d6',24)}
+g.save();g.beginPath();g.rect(0,0,x0+(x1-x0)*pr+4,H);g.clip();g.beginPath();var P=D.map(function(d){return[X(d[0]),Y(d[1])]});g.moveTo(P[0][0],P[0][1]);for(i=1;i<P.length-1;i++)g.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2);g.lineTo(P[P.length-1][0],P[P.length-1][1]);g.strokeStyle='#38bdf8';g.lineWidth=6;g.stroke();g.restore();
+[['a',6,35],['b',12,-40],['c',18,80],['d',24,-90]].forEach(function(m){if(X(m[1])>x0+(x1-x0)*pr)return;disc(g,X(m[1]),Y(m[2]),10,'#ffb703');txt(g,m[0],X(m[1])+(m[0]=='d'?-26:0),Y(m[2])+(m[2]>0?-20:42),'#ffb703',32)});
+if(sel==0||sel==1){var hh=sel?16:10,vv=sel?50:-20,cc=sel?'#34d399':'#fb923c';ln(g,[[X(hh),Y(100)],[X(hh),Y(-100)]],cc,3,[8,8]);disc(g,X(hh),Y(vv),12,cc);txt(g,hh+' 時：'+(sel?'漲潮 ↗':'退潮 ↘'),X(hh)+14,Y(100)+30,cc,30,'left')}
+var h=IT[sel+1];if(h!==lt){$('i14').innerHTML=h;lt=h}})})();
+
+/* slide 10: click to enlarge */
+(function(){var cv=$('c10'),bb=$('b10'),z=null,pc=cv.parentNode,pn=cv.nextSibling,bp=bb.parentNode,bn=bb.nextSibling,bcs=bb.style.cssText,ccs=cv.style.cssText,d0=null;
+function open(){if(z)return;z=document.createElement('div');z.style.cssText='position:absolute;inset:0;z-index:30;background:#050816;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px';
+var x=document.createElement('button');x.textContent='✕ 關閉';x.className='lbt';x.style.cssText='position:absolute;right:50px;top:36px';x.onclick=close;
+bb.style.cssText=bcs+';opacity:1;animation:none;margin:0';cv.style.cssText=ccs+';opacity:1;animation:none;width:1375px;height:900px';
+z.appendChild(bb);z.appendChild(cv);z.appendChild(x);z.addEventListener('click',function(e){if(e.target===z)close()});$('st').appendChild(z)}
+function close(){if(!z)return;cv.style.cssText=ccs;bb.style.cssText=bcs;pc.insertBefore(cv,pn);bp.insertBefore(bb,bn);z.remove();z=null}
+cv.addEventListener('pointerdown',function(e){d0=[e.clientX,e.clientY,performance.now()]});
+cv.addEventListener('pointerup',function(e){if(d0&&Math.hypot(e.clientX-d0[0],e.clientY-d0[1])<6&&performance.now()-d0[2]<500){z?close():open()}d0=null});
+document.addEventListener('keydown',function(){close()},true);['nx','pv'].forEach(function(i){$(i).addEventListener('click',close)})})();
+
+</script>
+</body></html>
